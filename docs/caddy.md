@@ -1,6 +1,6 @@
 # Caddy
 
-Caddy recibe las visitas por el puerto 443 y las reparte a cada servicio por su nombre: `kuma.lab.jdsantana.com` va a Uptime Kuma, `grafana.lab.jdsantana.com` a Grafana y `ha.lab.jdsantana.com` a Home Assistant. Así entro con un nombre y con candado en vez de con IP y puerto.
+Caddy recibe las visitas por el puerto 443 y las reparte a cada servicio por su nombre: `kuma.lab.jdsantana.com` va a Uptime Kuma, `grafana.lab.jdsantana.com` a Grafana, `ha.lab.jdsantana.com` a Home Assistant y `finanzas.lab.jdsantana.com` a Actual. Así entro con un nombre y con candado en vez de con IP y puerto.
 
 ## El certificado
 
@@ -15,6 +15,8 @@ En Cloudflare hay un registro `*.lab.jdsantana.com` que apunta a la IP de Tailsc
 ## Solo por Tailscale
 
 Los nombres del Caddyfile solo responden si la conexión viene de `100.64.0.0/10`, el rango que usa Tailscale, y cualquier otro nombre se corta. Desde la red de casa no llega ni a Caddy, porque UFW no abre el 443 a casa.
+
+Actual va más cerrado todavía: solo responde a la IP de Tailscale de mi PC y de mi móvil, porque ahí están mis cuentas del banco.
 
 ## Cómo está montado
 

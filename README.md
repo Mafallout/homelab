@@ -8,7 +8,7 @@ HP EliteDesk 800 G4 Mini (i5-8500T, 16 GB, NVMe de 1 TB), un disco WD Gold de 10
 
 ## Cómo está montado
 
-El router de casa reparte dos DNS: el del servidor y 1.1.1.1 de respaldo. Así, si el servidor se apaga, la casa sigue teniendo internet. Lo he probado apagando el servidor algunos ratos.
+El router de casa reparte dos DNS: el del servidor y 1.1.1.1 de respaldo. Así, si el servidor se apaga, la casa sigue teniendo internet. Lo he probado dejándolo apagado dos horas.
 
 En el servidor, AdGuard Home va instalado directamente en Debian, sin Docker, porque es la pieza de la que depende la familia y así arranca aunque Docker falle. Caddy también va en el sistema. Los demás servicios van en contenedores, cada uno con su versión fijada y su límite de memoria. Desde fuera de casa solo se llega por Tailscale: el router no reenvía ningún puerto al servidor.
 
@@ -33,9 +33,10 @@ El esquema de la red y qué puerto se abre a quién están en [docs/red.md](docs
 - Uptime Kuma vigila cada servicio y me avisa por Telegram si alguno cae. Detalles en [docs/uptime-kuma.md](docs/uptime-kuma.md).
 - Gráficas del servidor con Prometheus y Grafana, y avisos al móvil si se calienta, si se llena un disco o si se queda sin RAM. Detalles en [docs/monitorizacion.md](docs/monitorizacion.md).
 - Una lista con 12 canales de TDT para la tele, que se prepara sola cada día y no depende del servidor para verse. Detalles en [docs/lista-casa.md](docs/lista-casa.md).
-- Caddy con nombres propios y candado para Uptime Kuma, Grafana y Home Assistant, con un certificado comodín de Let's Encrypt. Solo responde por Tailscale. Detalles en [docs/caddy.md](docs/caddy.md).
+- Caddy con nombres propios y candado para Uptime Kuma, Grafana, Home Assistant y Actual, con un certificado comodín de Let's Encrypt. Solo responde por Tailscale. Detalles en [docs/caddy.md](docs/caddy.md).
 - Home Assistant para la domótica de casa, de momento sin aparatos. Detalles en [docs/home-assistant.md](docs/home-assistant.md).
 - El disco de 10 TB para las fotos y las películas, montado de forma que el servidor arranca igual si falta. De noche está parado para que no se oiga. Detalles en [docs/wdgold.md](docs/wdgold.md).
+- Actual Budget para llevar mis cuentas. Los movimientos del banco llegan solos. Solo entro desde mi PC y mi móvil. Detalles en [docs/actual.md](docs/actual.md).
 
 ## Lo que he medido
 
@@ -51,6 +52,6 @@ AdGuard da servicio a 16 aparatos de casa. Los móviles Android aceptan su DNS c
 
 ## Siguiente
 
-Immich para las fotos y Jellyfin para las películas, y las luces de mi cuarto en Home Assistant.
+Immich para las fotos y las luces de mi cuarto en Home Assistant.
 
 El estado al día y la bitácora de cada sesión están en [jdsantana.com/homelab](https://jdsantana.com/homelab).
