@@ -14,6 +14,10 @@ Las alertas están en ficheros de configuración y no creadas a mano, así que v
 
 Me pasó que la alerta apuntaba a un aviso de Telegram que todavía no había creado en el panel, y Grafana no arrancaba. Primero tiene que existir el aviso y después la alerta.
 
+## La CPU
+
+Va sin turbo y, de 23:30 a 8:30, a media velocidad, para que el ventilador no se oiga de noche. Con un núcleo al máximo se queda en 43 °C en vez de 51 °C.
+
 ## Cómo está montado
 
 - node_exporter y Prometheus solo escuchan en `127.0.0.1`, porque no tienen contraseña.
