@@ -13,14 +13,11 @@ Filtra la publicidad y los rastreadores, guarda copias cifradas de su configurac
 
 ## Cómo está montado
 
-```mermaid
-flowchart LR
-    casa["Aparatos de casa"] -->|DNS| server["Mini PC"]
-    casa -.->|si el servidor se cae| respaldo["1.1.1.1"]
-    yo["Yo, fuera de casa"] -->|Tailscale| server
-    server -->|copias| r2["Cloudflare R2"]
-    server -->|copias| disco["WD Gold de 10 TB, por USB"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/esquema-oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/esquema-claro.svg">
+  <img alt="Esquema: los aparatos de casa usan el mini PC como DNS, con 1.1.1.1 de segundo DNS sin filtrar. Yo entro desde fuera por Tailscale. El mini PC hace copias a Cloudflare R2 y al WD Gold de 10 TB." src="docs/img/esquema-claro.svg">
+</picture>
 
 - El router reparte dos DNS: el del servidor y 1.1.1.1 de respaldo. Lo he probado dejando el servidor apagado dos horas y la casa sigue con internet.
 - AdGuard va en Debian, sin Docker, porque la familia depende de él y así arranca aunque Docker falle. Caddy también va en el sistema.

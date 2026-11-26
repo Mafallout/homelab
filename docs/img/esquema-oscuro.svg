@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 300" width="810" height="300">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7681"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;text-anchor:middle}
+.t1{font-size:16px;font-weight:600;fill:#e6edf3}.t2{font-size:14px;fill:#9198a1}
+.lb{font-size:14px;fill:#9198a1;paint-order:stroke;stroke:#0d1117;stroke-width:6px;stroke-linejoin:round}
+.l{fill:none;stroke:#6e7681;stroke-width:1.6}</style>
+<rect width="810" height="300" rx="12" fill="#0d1117"/>
+<path class="l" d="M200 61H348" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<path class="l" d="M200 80C275 80 275 142 348 142" marker-end="url(#a)"/>
+<path class="l" d="M200 240C275 240 275 168 348 168" marker-end="url(#a)"/>
+<path class="l" d="M530 144C575 144 575 97 618 97" marker-end="url(#a)"/>
+<path class="l" d="M530 166C575 166 575 213 618 213" marker-end="url(#a)"/>
+<rect x="20" y="30" width="180" height="62" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="110" y="58" class="t1">Aparatos de casa</text>
+<text x="110" y="78" class="t2">móviles, tele, PC</text>
+<rect x="20" y="210" width="180" height="62" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="110" y="238" class="t1">Yo, fuera de casa</text>
+<text x="110" y="258" class="t2">móvil y PC</text>
+<rect x="350" y="30" width="180" height="62" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="440" y="58" class="t1">1.1.1.1</text>
+<text x="440" y="78" class="t2">respaldo, sin filtrar</text>
+<rect x="350" y="122" width="180" height="66" rx="12" fill="#0d2d4a" stroke="#4493f8" stroke-width="1.5"/>
+<text x="440" y="152" class="t1">Mini PC</text>
+<text x="440" y="172" class="t2">AdGuard y servicios</text>
+<rect x="620" y="66" width="170" height="62" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="705" y="94" class="t1">Cloudflare R2</text>
+<text x="705" y="114" class="t2">fuera de casa</text>
+<rect x="620" y="182" width="170" height="62" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="705" y="210" class="t1">WD Gold 10 TB</text>
+<text x="705" y="230" class="t2">por USB, en casa</text>
+<text x="274" y="66" class="lb">segundo DNS</text>
+<text x="275" y="116" class="lb">DNS</text>
+<text x="275" y="209" class="lb">Tailscale</text>
+<text x="575" y="125" class="lb">copia</text>
+<text x="575" y="195" class="lb">copia</text>
+</svg>
