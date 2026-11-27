@@ -2,12 +2,10 @@
 
 # homelab
 
-Estoy montando un pequeño servidor en casa que protege la red de mi familia.<br>
-Filtra la publicidad y los rastreadores, guarda copias cifradas de su configuración y lo administro desde fuera sin abrir puertos.
+Estoy montando un pequeño servidor en casa para la red de mi familia.<br>
+Es el DNS de la casa y filtra la publicidad y los rastreadores, guarda copias cifradas de su configuración y lo administro desde fuera sin abrir puertos.
 
-![Debian 13](https://img.shields.io/badge/Debian-13-a81d33)
-![último commit](https://img.shields.io/github/last-commit/Mafallout/homelab?label=%C3%BAltimo%20commit&color=0969da)
-[![bitácora](https://img.shields.io/badge/bit%C3%A1cora-jdsantana.com-1a7f37)](https://jdsantana.com/homelab)
+Bitácora: [jdsantana.com/homelab](https://jdsantana.com/homelab)
 
 </div>
 
@@ -25,32 +23,30 @@ Filtra la publicidad y los rastreadores, guarda copias cifradas de su configurac
 - Desde fuera solo se llega por Tailscale: el router no reenvía ningún puerto al servidor.
 
 > [!NOTE]
-> AdGuard da servicio a 16 aparatos de casa. Los móviles Android aceptan su DNS cifrado, pero aun así mandan casi todas sus consultas a 1.1.1.1. Para arreglarlo tendría que quitar el DNS de respaldo, y entonces la casa se quedaría sin internet si se cae el servidor, así que lo dejo así.
+> AdGuard da servicio a 16 aparatos de casa, pero los móviles Android casi no pasan por el filtro: mandan la mayoría de sus consultas al DNS de respaldo, 1.1.1.1. Para arreglarlo tendría que quitar el respaldo, y entonces la casa se quedaría sin internet si se cae el servidor, así que lo dejo así.
 
 ## Qué hay montado
 
 ### La base
 
 - HP EliteDesk 800 G4 Mini (i5-8500T, 16 GB, NVMe de 1 TB) con Debian 13 sin entorno gráfico y con IP fija. Todo lo hago por SSH.
-- Antes de fiarme de él: memtest con 12 pasadas sin errores, SMART limpio y Secure Boot activado.
 - SSH con llave FIDO2, en dos YubiKey por si pierdo una, sin contraseña y sin login de root. El móvil tiene su propia clave, que solo vale desde casa o por Tailscale.
 - Cortafuegos con UFW, que solo deja pasar lo que está en la tabla de [docs/red.md](docs/red.md).
-- Actualizaciones de seguridad automáticas. Se enciende solo cuando vuelve la luz y se reinicia solo si se cuelga.
-- La CPU va sin turbo y de noche a media velocidad, para que no se oiga el ventilador.
+- Actualizaciones de seguridad automáticas, y se reinicia solo si se cuelga. Más detalles en [docs/servidor.md](docs/servidor.md).
 - Docker con su propio volumen y logs acotados, para que un contenedor no llene el disco del sistema ([docs/docker.md](docs/docker.md)).
 - El disco de 10 TB, por USB, para las fotos y las películas. El servidor arranca igual si falta ([docs/wdgold.md](docs/wdgold.md)).
 
 ### Servicios
 
-| Servicio | Para qué | Va en | Detalles |
+| Servicio | Para qué | Instalado en | Detalles |
 | --- | --- | --- | --- |
-| AdGuard Home | DNS de toda la casa, con listas de bloqueo suaves y cifrado hacia fuera y dentro de casa | ![Sistema](https://img.shields.io/badge/Sistema-a81d33) | [red](docs/red.md) |
-| Caddy | Nombres propios con candado para Kuma, Grafana, Home Assistant y Actual, solo por Tailscale | ![Sistema](https://img.shields.io/badge/Sistema-a81d33) | [caddy](docs/caddy.md) |
-| Uptime Kuma | Vigila cada servicio y me avisa por Telegram si alguno cae | ![Docker](https://img.shields.io/badge/Docker-1d63ed) | [uptime-kuma](docs/uptime-kuma.md) |
-| Prometheus y Grafana | Gráficas del servidor y avisos al móvil si se calienta, se llena un disco o se queda sin RAM | ![Docker](https://img.shields.io/badge/Docker-1d63ed) | [monitorizacion](docs/monitorizacion.md) |
-| Home Assistant | La domótica de casa, de momento sin aparatos | ![Docker](https://img.shields.io/badge/Docker-1d63ed) | [home-assistant](docs/home-assistant.md) |
-| Lista Casa | 12 canales de TDT para la tele, que se preparan solos cada día | ![Docker](https://img.shields.io/badge/Docker-1d63ed) | [lista-casa](docs/lista-casa.md) |
-| Actual Budget | Mis cuentas, con los movimientos del banco traídos solos. Solo entro desde mi PC y mi móvil | ![Docker](https://img.shields.io/badge/Docker-1d63ed) | [actual](docs/actual.md) |
+| AdGuard Home | DNS de toda la casa, con listas de bloqueo suaves y cifrado hacia fuera y dentro de casa | Debian | [red](docs/red.md) |
+| Caddy | Proxy inverso con HTTPS: Kuma, Grafana, Home Assistant y Actual con nombre propio, solo por Tailscale | Debian | [caddy](docs/caddy.md) |
+| Uptime Kuma | Vigila cada servicio y me avisa por Telegram si alguno cae | Docker | [uptime-kuma](docs/uptime-kuma.md) |
+| Prometheus y Grafana | Gráficas del servidor y avisos al móvil si se calienta, se llena un disco o se queda sin RAM | Docker | [monitorizacion](docs/monitorizacion.md) |
+| Home Assistant | La domótica de casa, de momento sin aparatos | Docker | [home-assistant](docs/home-assistant.md) |
+| Lista Casa | 12 canales de TDT en abierto para la tele, con su guía, que se preparan solos cada día | Docker | [lista-casa](docs/lista-casa.md) |
+| Actual Budget | Mis cuentas, con los movimientos del banco traídos solos. Solo entro desde mi PC y mi móvil | Docker | [actual](docs/actual.md) |
 
 ### Avisos y copias
 
