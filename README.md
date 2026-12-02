@@ -9,6 +9,12 @@ Bitácora: [jdsantana.com/homelab](https://jdsantana.com/homelab)
 
 </div>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/grafana-oscuro.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/grafana-claro.webp">
+  <img alt="Panel de Grafana con los últimos 7 días del servidor." src="docs/img/grafana-claro.webp">
+</picture>
+
 ## Cómo está montado
 
 <picture>
