@@ -22,7 +22,7 @@ Los temporizadores de systemd hacen seis cosas: cada 5 minutos el latido le preg
 | 53 y 853 | DNS de AdGuard (normal y cifrado) | Casa y Tailscale |
 | 3000 | Panel de AdGuard | Casa y Tailscale |
 | 443 | Caddy (`kuma.lab`, `grafana.lab`, `ha.lab` y `finanzas.lab`) | Solo Tailscale |
-| 8123 | Home Assistant | Solo Tailscale (normalmente por Caddy) |
+| 8123 | Home Assistant | Casa y Tailscale |
 | 34400 | Lista Casa | Solo casa |
 | 3001, 3002, 5006, 9090 y 9100 | Uptime Kuma, Grafana, Actual, Prometheus y node_exporter | Solo el propio servidor (Kuma, Grafana y Actual, por Caddy) |
 
