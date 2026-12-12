@@ -4,7 +4,7 @@ Home Assistant es el centro de la domótica de casa: junta los aparatos, sean de
 
 ## Cómo está montado
 
-- En Docker, con la versión exacta fijada y un límite de 1,5 GB de memoria y 2 núcleos, para que nunca le quite recursos a AdGuard. Recién instalado usa unos 450 MB.
+- En Docker, con la versión exacta fijada y un límite de 2 GB de memoria y 2 núcleos, para que nunca le quite recursos a AdGuard. Recién instalado usaba unos 450 MB.
 - Con la red del sistema (`network_mode: host`). Home Assistant tiene que oír los avisos que los aparatos mandan a toda la red para descubrirlos, y dentro de una red de Docker no los oye. Además, así UFW sí se aplica.
 - Yo entro por Caddy, en `ha.lab.jdsantana.com`, con candado y solo por Tailscale, igual que en Uptime Kuma y Grafana. La app de mi móvil usa esa dirección en casa y fuera. Si Caddy se cae, puedo entrar directo por la IP de Tailscale.
 - Para la pantalla del salón, el puerto también está abierto a la red de casa, sin candado. Así solo depende de Home Assistant y sigue funcionando aunque falle Caddy o se caiga internet. Tiene su propio usuario, sin permisos de administrador y solo para la red local, y Home Assistant bloquea una IP tras 10 intentos fallidos.
