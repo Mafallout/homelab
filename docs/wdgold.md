@@ -18,7 +18,7 @@ Suena bastante, así que de 23:30 a 8:30 está parado: `hd-idle` lo para a los 2
 
 - La configuración del servidor se copia cada día con restic a Cloudflare R2 y a este disco.
 - Las fotos y las películas no van en ninguna copia.
-- El archivo de fotos viejas solo está en este disco. Si SMART avisa, lo primero es sacarlo a otro sitio.
+- El archivo de fotos viejas tiene una segunda copia en el NVMe, en solo lectura, y cada mes se comprueba que no se ha estropeado ningún fichero. Las dos están en el mismo servidor, así que no me salva de un robo o un incendio.
 
 ## Los avisos
 

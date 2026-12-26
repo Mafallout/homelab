@@ -9,7 +9,7 @@ Home Assistant es el centro de la domótica de casa: junta los aparatos, sean de
 - Yo entro por Caddy, en `ha.lab.jdsantana.com`, con candado y solo por Tailscale, igual que en Uptime Kuma y Grafana. La app de mi móvil usa esa dirección en casa y fuera. Si Caddy se cae, puedo entrar directo por la IP de Tailscale.
 - Para la pantalla del salón, el puerto también está abierto a la red de casa, sin candado. Así solo depende de Home Assistant y sigue funcionando aunque falle Caddy o se caiga internet. Tiene su propio usuario, sin permisos de administrador y solo para la red local, y Home Assistant bloquea una IP tras 10 intentos fallidos.
 - Solo se fía de la cabecera `X-Forwarded-For` cuando llega de Caddy, desde el propio servidor. Si no se lo dices, rechaza todo lo que pasa por un proxy con un error 400.
-- Uptime Kuma comprueba que responde por su nombre, así que también me avisa si falla Caddy.
+- Uptime Kuma comprueba que responde desde el propio servidor, así que no salta si se cae internet. Caddy tiene su propio aviso.
 
 ## La copia
 
