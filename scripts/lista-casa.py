@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 
 # Las dos variables de entorno solo sirven para probar el script sin internet.
@@ -18,6 +19,9 @@ GUIA = os.path.join(WEB, "guia.xml.gz")
 AVISO = os.path.join(CARPETA, "aviso-kuma.url")
 # Dirección con la que la tele pide la guía al servidor. Va en el servicio de systemd, no aquí.
 GUIA_LOCAL = os.environ.get("LISTA_CASA_GUIA_URL", "")
+# Si falta uno de estos, o tres canales cualesquiera, el servicio falla y Kuma se pone en rojo.
+# Los nombres tienen que ser los mismos que en canales.txt.
+PRINCIPALES = {"La 1", "La 2", "24h", "Teledeporte", "Canal Sur Andalucía", "Clan"}
 
 # Estos enlaces meten anuncios en el canal.
 CON_ANUNCIOS = re.compile(r"ottera\.tv|[?&]avod=1")
@@ -118,6 +122,21 @@ def actualizar_guia():
     return True
 
 
+def avisar_kuma(mensaje):
+    try:
+        with open(AVISO, encoding="utf-8") as f:
+            aviso = f.read().strip()
+        if aviso:
+            partes = urllib.parse.urlsplit(aviso)
+            datos = dict(urllib.parse.parse_qsl(partes.query))
+            datos.update(status="up", msg=mensaje)
+            descargar(partes._replace(query=urllib.parse.urlencode(datos)).geturl(), 10)
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        print(f"No se pudo avisar a Kuma: {e}")
+
+
 def main():
     try:
         canales = leer_canales()
@@ -174,19 +193,10 @@ def main():
 
     if faltan:
         print("No encontrados hoy (se queda el enlace de ayer si lo había): " + ", ".join(faltan))
+    if not guia_bien or len(faltan) >= 3 or PRINCIPALES.intersection(faltan):
         return 2
-    if not guia_bien:
-        return 2
-    print(f"Lista Casa preparada con {len(canales)} canales.")
-    try:
-        with open(AVISO, encoding="utf-8") as f:
-            aviso = f.read().strip()
-        if aviso:
-            descargar(aviso, 10)
-    except FileNotFoundError:
-        pass
-    except Exception as e:
-        print(f"No se pudo avisar a Kuma: {e}")
+    print(f"Lista Casa preparada: {len(canales) - len(faltan)} de {len(canales)} canales funcionan.")
+    avisar_kuma("Falta " + ", ".join(faltan) if faltan else "OK")
     return 0
 
 

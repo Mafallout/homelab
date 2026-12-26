@@ -13,8 +13,8 @@
 5 | Canal Sur Andalucía | TDTChannels: Canal Sur Andalucía | CanalSurA.TV
 6 | Canal Sur 2 | TDTChannels: Canal Sur 2; Canal Sur 2 Accesible; https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8 | CanalSurA.TV
 7 | Canal Sur Más Noticias | TDTChannels: Canal Sur Más Noticias; https://cdnlive.codev8.net/rtvalive/smil:channel42.smil/playlist.m3u8 |
-8 | 7TV Huelva | TDTChannels: 7TV Huelva |
-9 | Huelva Conecta | TDTChannels: Huelva Conecta |
+8 | 7TV Huelva | TDTChannels: 7TV Huelva; 7TV Andalucía | 7TV_Andalucía.TV
+9 | Huelva TV | https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8 | HuelvaTV.TV
 10 | Teleonuba | TDTChannels: Teleonuba | Teleonuba.TV
 11 | Trece | TDTChannels: TRECE; Trece | 13.TV
 12 | Clan | TDTChannels: Clan GEO; Clan | Clan.TV
