@@ -12,7 +12,7 @@ Docker es la base de los servicios del homelab. Cada servicio va en su contenedo
 - Cada contenedor lleva la versión de la imagen fijada y un límite de memoria, para que nada cambie sin que yo lo decida y ninguno le quite RAM a AdGuard.
 - `no-new-privileges` de serie en todos: un proceso dentro del contenedor no puede ganar permisos con un programa setuid.
 - Las redes nuevas de Docker salen siempre de `10.200.0.0/16`, para que nunca choquen con la de casa.
-- `live-restore`: si Docker se reinicia (por ejemplo, al actualizarse), los contenedores siguen funcionando.
+- `live-restore` va apagado para que Docker cierre bien los contenedores al reiniciar el servidor.
 
 ## Docker se salta UFW
 
